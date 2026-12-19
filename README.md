@@ -15,6 +15,7 @@ Staattinen, kaksikielinen (FI/EN) profiili- ja portfoliosivu. HTML, CSS ja vanil
 | `favicon.svg` | Favicon. |
 | `og-image.png` | Jakokuva (1200 × 630), joka näkyy esim. LinkedInissä linkin esikatselussa. |
 | `images/` | Projektien kuvakaappaukset. |
+| `cv/Onni_Laurikainen_CV.pdf` | Ladattava CV (ilman suosittelijoita). Polku on `content.json` → `contact.cv`; jos kenttä on tyhjä, CV-napit piilotetaan. |
 | `.nojekyll` | Kertoo GitHub Pagesille, että sivu julkaistaan sellaisenaan. |
 | `TODO.md` | Lista puuttuvista tiedoista. |
 

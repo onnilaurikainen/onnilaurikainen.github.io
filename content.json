@@ -34,7 +34,19 @@
       "projectMore": "Tutustu projektiin",
       "projectLess": "Pienennä",
       "shotShow": "Näytä kuvakaappaus",
-      "shotHide": "Piilota kuvakaappaus"
+      "shotHide": "Piilota kuvakaappaus",
+      "menuOpen": "Avaa valikko",
+      "menuClose": "Sulje valikko",
+      "menu": "Valikko",
+      "toTop": "Takaisin ylös",
+      "quickLabel": "Siirry suoraan",
+      "cvLabel": "Lataa CV (PDF)",
+      "quick": [
+        "projects",
+        "experience",
+        "skills",
+        "contact"
+      ]
     },
     "hero": {
       "name": "Onni Laurikainen",
@@ -593,11 +605,13 @@
         "linkedin": "LinkedIn",
         "location": "Sijainti",
         "references": "Suosittelijat",
-        "phone": "Puhelin"
+        "phone": "Puhelin",
+        "cv": "CV"
       },
       "location": "Helsinki",
       "references": "Pyydettäessä.",
-      "phone": "+358 44 325 3402"
+      "phone": "+358 44 325 3402",
+      "cv": "cv/Onni_Laurikainen_CV.pdf"
     },
     "ai": {
       "title": "Tekoäly",
@@ -670,7 +684,19 @@
       "projectMore": "Explore the project",
       "projectLess": "Show less",
       "shotShow": "Show screenshot",
-      "shotHide": "Hide screenshot"
+      "shotHide": "Hide screenshot",
+      "menuOpen": "Open menu",
+      "menuClose": "Close menu",
+      "menu": "Menu",
+      "toTop": "Back to top",
+      "quickLabel": "Jump to",
+      "cvLabel": "Download CV (PDF)",
+      "quick": [
+        "projects",
+        "experience",
+        "skills",
+        "contact"
+      ]
     },
     "hero": {
       "name": "Onni Laurikainen",
@@ -1229,11 +1255,13 @@
         "linkedin": "LinkedIn",
         "location": "Location",
         "references": "References",
-        "phone": "Phone"
+        "phone": "Phone",
+        "cv": "CV"
       },
       "location": "Helsinki",
       "references": "Available on request.",
-      "phone": "+358 44 325 3402"
+      "phone": "+358 44 325 3402",
+      "cv": "cv/Onni_Laurikainen_CV.pdf"
     },
     "ai": {
       "title": "AI",

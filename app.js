@@ -154,10 +154,18 @@
         hasText(h.lead) ? el('p', { class: 'lead' }, h.lead) : null,
         (Array.isArray(h.summary) ? h.summary : [h.summary]).filter(hasText).map((t) => el('p', { class: 'summary' }, t)),
         el('div', { class: 'actions' },
-          actionLink(mailto(c.contact.email), h.emailLabel, 'btn-primary', false),
+          hasText(c.contact.cv)
+            ? el('a', { class: 'btn btn-primary', href: c.contact.cv, download: '', type: 'application/pdf' }, c.ui.cvLabel)
+            : null,
+          actionLink(mailto(c.contact.email), h.emailLabel, hasText(c.contact.cv) ? 'btn-secondary' : 'btn-primary', false),
           hasText(c.contact.phone) ? actionLink(tel(c.contact.phone), c.contact.phone, 'btn-secondary', false) : null,
           actionLink(c.contact.linkedin, h.linkedinLabel, 'btn-secondary', true)
         ),
+        Array.isArray(c.ui.quick) && c.ui.quick.length
+          ? el('nav', { class: 'quick', 'aria-label': c.ui.quickLabel },
+              el('span', { class: 'quick-label', 'aria-hidden': 'true' }, c.ui.quickLabel),
+              el('ul', null, c.ui.quick.map((id) => el('li', null, el('a', { href: '#' + id }, c.ui.nav[id])))))
+          : null,
         el('dl', { class: 'facts' },
           (h.facts || []).map((f) => el('div', null, el('dt', null, f.label), el('dd', null,
             hasText(f.status) ? el('span', { class: 'status' }, el('span', { class: 'status-dot', 'aria-hidden': 'true' }), f.status) : null,
@@ -303,7 +311,7 @@
           (Array.isArray(i.detail) ? i.detail : [i.detail]).filter(hasText).map((d) => el('span', null, d))))));
   }
 
-  function renderContact(data) {
+  function renderContact(data, ui) {
     const L = data.labels;
     const emailNode = isMissing(data.email)
       ? el('p', { class: 'contact-email' }, data.email)
@@ -319,6 +327,10 @@
           ? el('div', null, el('dt', { class: 'label' }, L.phone), el('dd', null, el('a', { href: tel(data.phone) }, data.phone)))
           : null,
         el('div', null, el('dt', { class: 'label' }, L.linkedin), el('dd', null, linkedinNode)),
+        hasText(data.cv)
+          ? el('div', null, el('dt', { class: 'label' }, L.cv),
+              el('dd', null, el('a', { class: 'btn btn-secondary btn-small', href: data.cv, download: '', type: 'application/pdf' }, ui.cvLabel)))
+          : null,
         el('div', null, el('dt', { class: 'label' }, L.location), el('dd', null, data.location)),
         el('div', null, el('dt', { class: 'label' }, L.references), el('dd', null, data.references))
       )
@@ -350,7 +362,18 @@
     });
 
     const navList = document.getElementById('nav-list');
-    navList.replaceChildren(...SECTIONS.map((id) => el('li', null, el('a', { href: '#' + id }, ui.nav[id]))));
+    navList.replaceChildren(
+      ...SECTIONS.map((id) => el('li', null, el('a', { href: '#' + id }, ui.nav[id]))),
+      hasText(c.contact.cv)
+        ? el('li', { class: 'nav-cv' }, el('a', { href: c.contact.cv, download: '', type: 'application/pdf', 'aria-label': ui.cvLabel },
+            el('span', { class: 'cv-short', 'aria-hidden': 'true' }, 'CV'),
+            el('span', { class: 'cv-long', 'aria-hidden': 'true' }, ui.cvLabel)))
+        : ''
+    );
+    setMenu(false);
+    const top = document.getElementById('to-top');
+    top.setAttribute('aria-label', ui.toTop);
+    top.setAttribute('title', ui.toTop);
 
     document.getElementById('footer').replaceChildren(el('p', null, ui.footer));
   }
@@ -379,7 +402,7 @@
       education: () => renderEducation(c.education, ui),
       skills: () => renderSkills(c.skills),
       about: () => renderAbout(c.about),
-      contact: () => renderContact(c.contact)
+      contact: () => renderContact(c.contact, ui)
     };
     const main = document.getElementById('main');
     main.replaceChildren(
@@ -402,6 +425,7 @@
     const marks = document.querySelectorAll('main mark.missing');
     const pill = document.getElementById('missing-pill');
     missingIndex = -1;
+    document.body.classList.toggle('has-missing', marks.length > 0);
     if (!marks.length) { pill.hidden = true; return; }
     document.getElementById('missing-text').textContent = ui.missingCount.replace('{n}', marks.length);
     document.getElementById('missing-next').textContent = ui.missingNext;
@@ -441,6 +465,42 @@
 
   function onScroll() {
     document.getElementById('topbar').classList.toggle('is-scrolled', window.scrollY > 8);
+    document.getElementById('to-top').classList.toggle('is-visible', window.scrollY > window.innerHeight * 1.2);
+  }
+
+  /* ---------- Mobiilivalikko ---------- */
+
+  const menuQuery = window.matchMedia('(max-width: 980px)');
+
+  function setMenu(open) {
+    const btn = document.getElementById('menu-toggle');
+    const nav = document.getElementById('nav');
+    const ui = content ? content[lang].ui : null;
+    btn.setAttribute('aria-expanded', String(open));
+    if (ui) btn.setAttribute('aria-label', open ? ui.menuClose : ui.menuOpen);
+    nav.classList.toggle('is-open', open);
+    document.getElementById('topbar').classList.toggle('menu-open', open);
+  }
+
+  function setupMenu() {
+    const btn = document.getElementById('menu-toggle');
+    const nav = document.getElementById('nav');
+    btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (btn.getAttribute('aria-expanded') === 'true' && !e.target.closest('#topbar')) setMenu(false);
+    });
+    const onChange = () => { if (!menuQuery.matches) setMenu(false); };
+    if (menuQuery.addEventListener) menuQuery.addEventListener('change', onChange);
+    else if (menuQuery.addListener) menuQuery.addListener(onChange);
+
+    document.getElementById('to-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      document.getElementById('main').focus({ preventScroll: true });
+    });
   }
 
   /* ---------- Käynnistys ---------- */
@@ -460,6 +520,7 @@
       b.addEventListener('click', () => setLang(b.dataset.lang));
     });
     document.getElementById('missing-next').addEventListener('click', showNextMissing);
+    setupMenu();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('beforeprint', () => document.querySelectorAll('details.project-more').forEach((d) => { d.open = true; }));
     onScroll();
