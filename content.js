@@ -48,7 +48,13 @@ window.CONTENT = {
         "skills",
         "contact"
       ],
-      "footerAnalytics": "© 2026 Onni · Ei evästeitä. Kävijämäärät lasketaan anonyymisti GoatCounterilla."
+      "footerAnalytics": "© 2026 Onni · Ei evästeitä. Kävijämäärät lasketaan anonyymisti GoatCounterilla.",
+      "heroArt": {
+        "people": "Ihmiset",
+        "business": "Liiketoiminta",
+        "tech": "Teknologia",
+        "core": "Ratkaisut"
+      }
     },
     "hero": {
       "name": "Onni Laurikainen",
@@ -699,7 +705,13 @@ window.CONTENT = {
         "skills",
         "contact"
       ],
-      "footerAnalytics": "© 2026 Onni · No cookies. Visits are counted anonymously with GoatCounter."
+      "footerAnalytics": "© 2026 Onni · No cookies. Visits are counted anonymously with GoatCounter.",
+      "heroArt": {
+        "people": "People",
+        "business": "Business",
+        "tech": "Technology",
+        "core": "Solutions"
+      }
     },
     "hero": {
       "name": "Onni Laurikainen",

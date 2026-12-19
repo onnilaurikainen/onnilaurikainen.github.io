@@ -142,6 +142,73 @@
     );
   }
 
+  /* ---------- Etusivun taustakuvio: teknologia, liiketoiminta, ihmiset ---------- */
+
+  function svgEl(tag, attrs, ...children) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, String(v));
+    children.flat(Infinity).forEach((c) => node.append(c));
+    return node;
+  }
+
+  // Pienet viivakuvakkeet nimilappuihin
+  const ART_ICONS = {
+    people: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19a5.5 5.5 0 0 1 11 0M16 11a2.5 2.5 0 1 0 0-5M17 14.2a4.6 4.6 0 0 1 3.5 4.8',
+    business: 'M4 19h16M6.5 16v-4M11 16V8.5M15.5 16v-6M4.5 10.5 9.5 6l4 3 6-5M16 4h3.5v3.5',
+    tech: 'M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13'
+  };
+
+  function artIcon(key) {
+    return svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' },
+      svgEl('path', { d: ART_ICONS[key] }));
+  }
+
+  // Kolme toisiaan leikkaavaa ympyrää; niiden yhteinen alue korostetaan.
+  function heroArt(labels) {
+    const L = labels || {};
+    const R = 116;
+    const C = [
+      { key: 'people', cx: 220, cy: 150, dur: 22 },
+      { key: 'business', cx: 162, cy: 250, dur: 28 },
+      { key: 'tech', cx: 278, cy: 250, dur: 25 }
+    ];
+    const circle = (c, extra) => svgEl('circle', Object.assign({ cx: c.cx, cy: c.cy, r: R }, extra || {}));
+    const defs = svgEl('defs', null,
+      svgEl('radialGradient', { id: 'art-fill', cx: '50%', cy: '50%', r: '50%' },
+        svgEl('stop', { offset: '0%', class: 'art-stop-in' }),
+        svgEl('stop', { offset: '100%', class: 'art-stop-out' })),
+      C.map((c, i) => svgEl('clipPath', { id: 'art-clip-' + i }, circle(c))));
+
+    const svg = svgEl('svg', { viewBox: '0 0 440 420', focusable: 'false' },
+      defs,
+      svgEl('circle', { class: 'art-orbit', cx: 220, cy: 216, r: 196 }),
+      svgEl('circle', { class: 'art-orbit art-orbit-2', cx: 220, cy: 216, r: 172 }),
+      C.map((c, i) => svgEl('g', { class: 'art-c art-c' + (i + 1) },
+        circle(c, { class: 'art-disc', fill: 'url(#art-fill)' }),
+        svgEl('g', { class: 'art-spin', style: `transform-origin:${c.cx}px ${c.cy}px;animation-duration:${c.dur}s` },
+          svgEl('circle', { class: 'art-sat', cx: c.cx, cy: c.cy - R, r: 4 })))),
+      // Kahden ympyrän leikkaukset hieman tummempina, kolmen yhteinen alue korostusvärillä
+      svgEl('g', { class: 'art-overlap' },
+        svgEl('g', { 'clip-path': 'url(#art-clip-0)' }, circle(C[1], { class: 'art-pair' }), circle(C[2], { class: 'art-pair' })),
+        svgEl('g', { 'clip-path': 'url(#art-clip-1)' }, circle(C[2], { class: 'art-pair' })),
+        svgEl('g', { 'clip-path': 'url(#art-clip-0)' },
+          svgEl('g', { 'clip-path': 'url(#art-clip-1)' }, circle(C[2], { class: 'art-core-fill' })))),
+      svgEl('g', { class: 'art-core' },
+        svgEl('circle', { class: 'art-ring', cx: 220, cy: 194, r: 9 }),
+        svgEl('circle', { class: 'art-dot', cx: 220, cy: 194, r: 3.5 })));
+
+    const badge = (key, cls) => el('span', { class: 'art-badge ' + cls },
+      el('span', { class: 'art-badge-icon' }, artIcon(key)),
+      el('span', null, L[key] || ''));
+
+    return el('div', { class: 'hero-art', 'aria-hidden': 'true' },
+      svg,
+      badge('people', 'b-people'),
+      badge('business', 'b-business'),
+      badge('tech', 'b-tech'),
+      hasText(L.core) ? el('span', { class: 'art-core-label' }, L.core) : null);
+  }
+
   /* ---------- Osiot ---------- */
 
   function renderHero(c) {
@@ -151,6 +218,7 @@
           el('img', { src: h.photo.src, alt: h.photo.alt || '', width: 320, height: 400, decoding: 'async' }))
       : null;
     return el('section', { class: 'hero' + (photo ? ' has-photo' : ''), id: 'top', 'aria-labelledby': 'hero-title' },
+      photo ? null : heroArt(c.ui.heroArt),
       el('div', { class: 'hero-text' },
         el('p', { class: 'eyebrow' }, h.eyebrow),
         el('h1', { id: 'hero-title' }, h.name),
