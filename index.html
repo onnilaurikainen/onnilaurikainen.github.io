@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onni Laurikainen | Portfolio</title>
+  <meta name="claude:search" content="Henkilökohtainen profiili- ja portfoliosivu: digitaalinen käyntikortti työnantajille. Sivulla on saavutukset isoina lukuina, projektit, työkokemuksen ja koulutuksen aikajana, osaaminen, kielet ja yhteystiedot. Rauhallinen, vaalea tai tumma ulkoasu serif-otsikoilla ja vihreällä korostusvärillä; kielivalinta suomi/englanti.">
+  <meta name="description" content="Tietojärjestelmätieteen opiskelija Jyväskylän yliopistosta. Kokemusta asiakastyöstä, tekoälyratkaisujen kehittämisestä ja konsultointiprojekteista. Käytettävissä tammikuusta 2027.">
+  <meta name="author" content="Onni Laurikainen">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph. Oletuksena suomi; app.js päivittää arvot valitun kielen mukaan. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onni Laurikainen">
+  <meta property="og:title" content="Onni Laurikainen | Portfolio">
+  <meta property="og:description" content="Tietojärjestelmätieteen opiskelija Jyväskylän yliopistosta. Kokemusta asiakastyöstä, tekoälyratkaisujen kehittämisestä ja konsultointiprojekteista. Käytettävissä tammikuusta 2027.">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Onni Laurikainen – tietojärjestelmätiede, konsultointi ja tekoäly">
+  <link rel="canonical" href="https://onnilaurikainen.github.io/">
+  <meta property="og:url" content="https://onnilaurikainen.github.io/">
+  <meta property="og:image" content="https://onnilaurikainen.github.io/og-image.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" id="skip-link">Siirry sisältöön</a>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">Onni</a>
+      <nav class="nav" id="nav" aria-label="Osiot">
+        <ul id="nav-list"></ul>
+      </nav>
+      <div class="lang" role="group" aria-label="Kieli / Language" id="lang-group">
+        <button type="button" data-lang="fi" lang="fi" aria-label="Suomeksi" aria-pressed="true">FI</button>
+        <button type="button" data-lang="en" lang="en" aria-label="In English" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <p class="loading">Ladataan… / Loading…</p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap" id="footer"></div>
+  </footer>
+
+  <div class="missing-pill" id="missing-pill" hidden>
+    <span id="missing-text"></span>
+    <button type="button" class="btn btn-small btn-dark" id="missing-next"></button>
+  </div>
+
+  <noscript>
+    <p class="wrap noscript">Sivu tarvitsee JavaScriptin sisällön näyttämiseen. / This page needs JavaScript to show its content.</p>
+  </noscript>
+</body>
+</html>
