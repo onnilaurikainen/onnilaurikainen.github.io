@@ -104,7 +104,6 @@ window.CONTENT = {
       "summary": [
         "Opiskelen tietojärjestelmätiedettä Jyväskylän yliopistossa, ja minua kiinnostaa, miten teknologian avulla voidaan ratkaista liiketoiminnan ongelmia ja kehittää ihmisten tapoja työskennellä. Taustani yhdistää teknisen ja kaupallisen osaamisen, kansainvälisen kokemuksen sekä usean vuoden kokemuksen asiakasrajapinnasta.",
         "Tekoäly on keskeinen osa työkokemustani, opintojani ja omia projektejani. AutoVexillä osallistuin kahden tekoälyratkaisun kehittämiseen ja käyttöönottoon, kandidaatintutkielmassani tutkin generatiivisen tekoälyn käyttöönottoon vaikuttavia organisatorisia tekijöitä ja vapaa-ajallani rakennan omia sovelluksia tekoälyn avulla.",
-        "Olen luonteeltani utelias, analyyttinen ja oma-aloitteinen. Kun huomaan jonkin asian toimivan huonosti, haluan ymmärtää, mistä ongelma johtuu ja miten sen voisi ratkaista paremmin. Tavoitteellinen jääkiekko, joukkueen johtoryhmissä toimiminen ja kansainväliset opinnot ovat opettaneet minulle vastuunkantoa, paineensietokykyä ja yhteistyötä erilaisten ihmisten kanssa.",
         "Etsin mahdollisuuksia kehittää liiketoimintaa teknologian avulla erityisesti konsultoinnin, liiketoiminta-analyysin ja tekoälyn hyödyntämisen parissa."
       ],
       "emailLabel": "Lähetä sähköpostia",
@@ -802,7 +801,6 @@ window.CONTENT = {
       "summary": [
         "I study Information Systems at the University of Jyväskylä, and I'm interested in how technology can solve business problems and improve the way people work. My background combines technical and commercial skills, international experience and several years of customer-facing work.",
         "AI is a central part of my work experience, studies and own projects. At AutoVex I took part in developing and rolling out two AI solutions, my bachelor's thesis examines the organisational factors that affect the adoption of generative AI, and in my free time I build my own apps with AI.",
-        "I'm curious, analytical and proactive by nature. When I notice something isn't working well, I want to understand why and how it could be done better. Competitive ice hockey, serving in the team's leadership group and studying abroad have taught me to take responsibility, perform under pressure and work well with very different people.",
         "I'm looking for opportunities to develop businesses through technology, especially in consulting, business analysis and applied AI."
       ],
       "emailLabel": "Send an email",
