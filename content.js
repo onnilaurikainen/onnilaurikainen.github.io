@@ -30,7 +30,7 @@ window.CONTENT = {
       "current": "Nykyinen",
       "missingCount": "{n} puuttuvaa tietoa",
       "missingNext": "Näytä seuraava",
-      "footer": "© 2026 Onni · Ei evästeitä eikä seurantaa.",
+      "footer": "© 2026 Onni Laurikainen · Ei evästeitä eikä seurantaa.",
       "learned": "Mitä opin:",
       "projectMore": "Tutustu projektiin",
       "projectLess": "Pienennä",
@@ -48,7 +48,7 @@ window.CONTENT = {
         "skills",
         "contact"
       ],
-      "footerAnalytics": "© 2026 Onni · Ei evästeitä. Kävijämäärät lasketaan anonyymisti GoatCounterilla.",
+      "footerAnalytics": "© 2026 Onni Laurikainen · Ei evästeitä. Kävijämäärät lasketaan anonyymisti GoatCounterilla.",
       "heroArt": {
         "people": "Ihmiset",
         "business": "Liiketoiminta",
@@ -687,7 +687,7 @@ window.CONTENT = {
       "current": "Current",
       "missingCount": "{n} missing items",
       "missingNext": "Show next",
-      "footer": "© 2026 Onni · No cookies, no tracking.",
+      "footer": "© 2026 Onni Laurikainen · No cookies, no tracking.",
       "learned": "What I learned:",
       "projectMore": "Explore the project",
       "projectLess": "Show less",
@@ -705,7 +705,7 @@ window.CONTENT = {
         "skills",
         "contact"
       ],
-      "footerAnalytics": "© 2026 Onni · No cookies. Visits are counted anonymously with GoatCounter.",
+      "footerAnalytics": "© 2026 Onni Laurikainen · No cookies. Visits are counted anonymously with GoatCounter.",
       "heroArt": {
         "people": "People",
         "business": "Business",

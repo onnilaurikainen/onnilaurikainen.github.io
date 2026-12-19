@@ -541,7 +541,7 @@
 
   /* ---------- Mobiilivalikko ---------- */
 
-  const menuQuery = window.matchMedia('(max-width: 980px)');
+  const menuQuery = window.matchMedia('(max-width: 1060px)');
 
   function setMenu(open) {
     const btn = document.getElementById('menu-toggle');
