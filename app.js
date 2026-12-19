@@ -8,6 +8,9 @@
   // [TIETO PUUTTUU], [TIETO PUUTTUU: kuvaus], [MISSING], [MISSING: description]
   const MISSING_SRC = '\\[(?:TIETO PUUTTUU|MISSING)[^\\]]*\\]';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // GoatCounter-sivustokoodi (esim. 'onnilaurikainen' → onnilaurikainen.goatcounter.com).
+  // Tyhjä = ei kävijätilastoja. Lasketaan vain julkisella https-sivulla, ei paikallisesti.
+  const GOATCOUNTER = 'onnilaurikainen';
 
   let content = null;
   let lang = 'fi';
@@ -375,7 +378,7 @@
     top.setAttribute('aria-label', ui.toTop);
     top.setAttribute('title', ui.toTop);
 
-    document.getElementById('footer').replaceChildren(el('p', null, ui.footer));
+    document.getElementById('footer').replaceChildren(el('p', null, GOATCOUNTER ? ui.footerAnalytics : ui.footer));
   }
 
   function render() {
@@ -503,6 +506,24 @@
     });
   }
 
+  /* ---------- Kävijätilastot (GoatCounter, ei evästeitä) ---------- */
+
+  function setupAnalytics() {
+    if (!GOATCOUNTER || window.location.protocol !== 'https:') return;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.dataset.goatcounter = 'https://' + GOATCOUNTER + '.goatcounter.com/count';
+    document.head.appendChild(s);
+    // CV-lataukset omana tapahtumanaan
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href$=".pdf"]');
+      if (a && window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({ path: 'cv-lataus', title: 'CV ladattu', event: true });
+      }
+    });
+  }
+
   /* ---------- Käynnistys ---------- */
 
   function setLang(next) {
@@ -521,6 +542,7 @@
     });
     document.getElementById('missing-next').addEventListener('click', showNextMissing);
     setupMenu();
+    setupAnalytics();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('beforeprint', () => document.querySelectorAll('details.project-more').forEach((d) => { d.open = true; }));
     onScroll();

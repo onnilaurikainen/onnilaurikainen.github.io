@@ -47,7 +47,8 @@ window.CONTENT = {
         "experience",
         "skills",
         "contact"
-      ]
+      ],
+      "footerAnalytics": "© 2026 Onni · Ei evästeitä. Kävijämäärät lasketaan anonyymisti GoatCounterilla."
     },
     "hero": {
       "name": "Onni Laurikainen",
@@ -697,7 +698,8 @@ window.CONTENT = {
         "experience",
         "skills",
         "contact"
-      ]
+      ],
+      "footerAnalytics": "© 2026 Onni · No cookies. Visits are counted anonymously with GoatCounter."
     },
     "hero": {
       "name": "Onni Laurikainen",
