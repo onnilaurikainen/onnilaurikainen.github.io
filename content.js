@@ -94,7 +94,8 @@ window.CONTENT = {
               "Yhdessä ymmärrettyinä: ratkaisuja, jotka toimivat käytännössä"
             ]
           }
-        }
+        },
+        "hint": "Napauta aluetta nähdäksesi tiivistelmän"
       }
     },
     "hero": {
@@ -791,7 +792,8 @@ window.CONTENT = {
               "Understood together: solutions that work in practice"
             ]
           }
-        }
+        },
+        "hint": "Tap an area to see a summary"
       }
     },
     "hero": {

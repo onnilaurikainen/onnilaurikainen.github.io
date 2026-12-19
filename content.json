@@ -93,7 +93,8 @@
               "Yhdessä ymmärrettyinä: ratkaisuja, jotka toimivat käytännössä"
             ]
           }
-        }
+        },
+        "hint": "Napauta aluetta nähdäksesi tiivistelmän"
       }
     },
     "hero": {
@@ -790,7 +791,8 @@
               "Understood together: solutions that work in practice"
             ]
           }
-        }
+        },
+        "hint": "Tap an area to see a summary"
       }
     },
     "hero": {

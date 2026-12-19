@@ -213,6 +213,7 @@
       hasText(L.core)
         ? el('button', { type: 'button', class: 'art-core-label', 'data-key': 'core', 'aria-expanded': 'false', 'aria-controls': 'art-pop' }, L.core)
         : null,
+      hasText(L.hint) ? el('p', { class: 'art-hint' }, L.hint) : null,
       el('div', { class: 'art-pop', id: 'art-pop', role: 'region', 'aria-live': 'polite', hidden: true },
         el('p', { class: 'art-pop-title' }),
         el('ul', { class: 'art-pop-list' }),
@@ -298,11 +299,12 @@
           el('img', { src: h.photo.src, alt: h.photo.alt || '', width: 320, height: 400, decoding: 'async' }))
       : null;
     return el('section', { class: 'hero' + (photo ? ' has-photo' : ''), id: 'top', 'aria-labelledby': 'hero-title' },
-      photo ? null : heroArt(c.ui.heroArt),
       el('div', { class: 'hero-text' },
         el('p', { class: 'eyebrow' }, h.eyebrow),
         el('h1', { id: 'hero-title' }, h.name),
         hasText(h.lead) ? el('p', { class: 'lead' }, h.lead) : null,
+        // Isolla näytöllä kuvio on oikeassa yläkulmassa, puhelimessa omana lohkonaan iskulauseen alla
+        photo ? null : heroArt(c.ui.heroArt),
         (Array.isArray(h.summary) ? h.summary : [h.summary]).filter(hasText).map((t) => el('p', { class: 'summary' }, t)),
         el('div', { class: 'actions' },
           hasText(c.contact.cv)
