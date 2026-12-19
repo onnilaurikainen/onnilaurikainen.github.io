@@ -52,7 +52,48 @@
         "people": "Ihmiset",
         "business": "Liiketoiminta",
         "tech": "Teknologia",
-        "core": "Ratkaisut"
+        "core": "Ratkaisut",
+        "close": "Sulje",
+        "details": {
+          "people": {
+            "href": "#experience",
+            "link": "Katso työkokemus",
+            "points": [
+              "Usean vuoden kokemus asiakasrajapinnasta",
+              "Asiakaspalvelu ja konsultatiivinen myynti",
+              "Asiakasprojektit ja ratkaisujen esittely",
+              "Lähtökohtana käyttäjän todellinen tarve"
+            ]
+          },
+          "business": {
+            "href": "#projects",
+            "link": "Katso projektit",
+            "points": [
+              "Kauppatieteiden ja tietojärjestelmätieteen opinnot",
+              "Kaksi konsultointiprojektia projektipäällikkönä ja konsulttina",
+              "Tavoitteellinen myynti, Fortumin Top 5 -sijoitukset"
+            ]
+          },
+          "tech": {
+            "href": "#ai",
+            "link": "Katso tekoäly",
+            "points": [
+              "Tekoälyratkaisujen testaus ja vaatimusmäärittely työelämässä",
+              "Kandidaatintutkielma tekoälyn käyttöönotosta",
+              "Omat tekoälyavusteisesti rakennetut sovellukset"
+            ]
+          },
+          "core": {
+            "href": "#projects",
+            "link": "Katso projektit",
+            "points": [
+              "Ihmisten tarpeet",
+              "Liiketoiminnan tavoitteet",
+              "Teknologian mahdollisuudet",
+              "Yhdessä ymmärrettyinä: ratkaisuja, jotka toimivat käytännössä"
+            ]
+          }
+        }
       }
     },
     "hero": {
@@ -709,7 +750,48 @@
         "people": "People",
         "business": "Business",
         "tech": "Technology",
-        "core": "Solutions"
+        "core": "Solutions",
+        "close": "Close",
+        "details": {
+          "people": {
+            "href": "#experience",
+            "link": "See experience",
+            "points": [
+              "Several years of customer-facing work",
+              "Customer service and consultative sales",
+              "Client projects and presenting solutions",
+              "Starting from what users actually need"
+            ]
+          },
+          "business": {
+            "href": "#projects",
+            "link": "See projects",
+            "points": [
+              "Studies in business and information systems",
+              "Two consulting projects as project manager and consultant",
+              "Target-driven sales, top 5 at Fortum"
+            ]
+          },
+          "tech": {
+            "href": "#ai",
+            "link": "See AI",
+            "points": [
+              "Hands-on AI testing and requirements work",
+              "Bachelor's thesis on AI adoption",
+              "My own apps built with AI assistance"
+            ]
+          },
+          "core": {
+            "href": "#projects",
+            "link": "See projects",
+            "points": [
+              "People's needs",
+              "Business goals",
+              "What technology makes possible",
+              "Understood together: solutions that work in practice"
+            ]
+          }
+        }
       }
     },
     "hero": {

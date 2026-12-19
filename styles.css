@@ -621,6 +621,117 @@ mark.missing.pulse { animation: pulse .9s ease 2; }
 .art-c, .art-orbit { transform-box: view-box; transform-origin: 220px 216px; }
 .art-spin { transform-box: view-box; }
 
+/* ---------- Kuvion interaktiivisuus ---------- */
+
+.hero-art { z-index: 2; }
+.art-disc, .art-core-fill { pointer-events: auto; cursor: pointer; transition: fill-opacity .25s ease, stroke-opacity .25s ease, stroke-width .25s ease; }
+.art-pair { pointer-events: none; transition: fill-opacity .25s ease; }
+.art-core-fill { transition: fill-opacity .25s ease; }
+
+button.art-badge {
+  appearance: none;
+  margin: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+button.art-badge:hover,
+button.art-badge[aria-expanded="true"] { border-color: var(--accent); }
+button.art-badge[aria-expanded="true"] .art-badge-icon { background: var(--accent); color: var(--on-accent); }
+button.art-badge:focus-visible,
+button.art-core-label:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+button.art-core-label {
+  appearance: none;
+  margin: 0;
+  padding: .45rem .6rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Valittu kohta korostuu, muut himmenevät */
+.hero-art[data-active] .art-disc { fill-opacity: .35; stroke-opacity: .25; }
+.hero-art[data-active] .art-pair { fill-opacity: .06; }
+.hero-art[data-active] .art-core-fill { fill-opacity: .45; }
+.hero-art[data-active="people"] .art-c1 .art-disc,
+.hero-art[data-active="business"] .art-c2 .art-disc,
+.hero-art[data-active="tech"] .art-c3 .art-disc { fill-opacity: 1; stroke-opacity: 1; stroke-width: 2.5; }
+.hero-art[data-active="core"] .art-core-fill { fill-opacity: 1; }
+.hero-art[data-active="core"] .art-disc { fill-opacity: .6; }
+
+/* Tiivistelmäikkuna */
+.art-pop {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + .75rem);
+  width: min(24rem, calc(100vw - 2.5rem));
+  transform: translateX(-50%);
+  padding: 1rem 2.75rem 1.05rem 1.15rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .35), var(--shadow);
+  pointer-events: auto;
+  text-align: left;
+}
+.art-pop[hidden] { display: none; }
+.art-pop-title {
+  margin: 0 0 .4rem;
+  color: var(--accent);
+  font: 700 .72rem/1.2 var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.art-pop-list { margin: 0 0 .7rem; padding: 0; list-style: none; font-size: .9rem; line-height: 1.45; color: var(--text); }
+.art-pop-list li { position: relative; padding-left: 1.05rem; }
+.art-pop-list li + li { margin-top: .3rem; }
+.art-pop-list li::before {
+  content: "";
+  position: absolute;
+  left: .15rem;
+  top: .58em;
+  width: .38rem;
+  height: .38rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.art-pop-link { font-size: .875rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+.art-pop-link:hover { text-decoration: underline; }
+.art-pop-close {
+  position: absolute;
+  top: .4rem;
+  right: .4rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font: 400 1.25rem/1 var(--sans);
+  cursor: pointer;
+}
+.art-pop-close:hover { background: var(--accent-soft); color: var(--text); }
+@media (prefers-reduced-motion: no-preference) {
+  .art-pop:not([hidden]) { animation: art-pop-in .22s cubic-bezier(.2, .7, .2, 1); }
+}
+@keyframes art-pop-in { from { opacity: 0; translate: 0 6px; } }
+
+@media (max-width: 1180px) {
+  .art-pop { left: auto; right: 0; transform: none; width: min(20rem, calc(100vw - 2.5rem)); }
+}
+@media (max-width: 760px) {
+  .art-pop { top: calc(100% + .5rem); }
+}
+
+@media print {
+  .art-pop { display: none !important; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Ympyrät liukuvat yhteen, yhteinen alue syttyy, nimilaput nousevat esiin */
   .art-c1 { animation: art-in-1 1.3s cubic-bezier(.2, .7, .2, 1) both; }

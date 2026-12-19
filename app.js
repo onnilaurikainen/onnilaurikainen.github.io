@@ -16,6 +16,7 @@
   let lang = 'fi';
   let spy = null;
   let missingIndex = -1;
+  let heroArtHide = null;
 
   /* ---------- Asetukset ---------- */
 
@@ -179,11 +180,11 @@
         svgEl('stop', { offset: '100%', class: 'art-stop-out' })),
       C.map((c, i) => svgEl('clipPath', { id: 'art-clip-' + i }, circle(c))));
 
-    const svg = svgEl('svg', { viewBox: '0 0 440 420', focusable: 'false' },
+    const svg = svgEl('svg', { viewBox: '0 0 440 420', focusable: 'false', 'aria-hidden': 'true' },
       defs,
       svgEl('circle', { class: 'art-orbit', cx: 220, cy: 216, r: 196 }),
       svgEl('circle', { class: 'art-orbit art-orbit-2', cx: 220, cy: 216, r: 172 }),
-      C.map((c, i) => svgEl('g', { class: 'art-c art-c' + (i + 1) },
+      C.map((c, i) => svgEl('g', { class: 'art-c art-c' + (i + 1), 'data-key': c.key },
         circle(c, { class: 'art-disc', fill: 'url(#art-fill)' }),
         svgEl('g', { class: 'art-spin', style: `transform-origin:${c.cx}px ${c.cy}px;animation-duration:${c.dur}s` },
           svgEl('circle', { class: 'art-sat', cx: c.cx, cy: c.cy - R, r: 4 })))),
@@ -192,21 +193,100 @@
         svgEl('g', { 'clip-path': 'url(#art-clip-0)' }, circle(C[1], { class: 'art-pair' }), circle(C[2], { class: 'art-pair' })),
         svgEl('g', { 'clip-path': 'url(#art-clip-1)' }, circle(C[2], { class: 'art-pair' })),
         svgEl('g', { 'clip-path': 'url(#art-clip-0)' },
-          svgEl('g', { 'clip-path': 'url(#art-clip-1)' }, circle(C[2], { class: 'art-core-fill' })))),
+          svgEl('g', { 'clip-path': 'url(#art-clip-1)' }, circle(C[2], { class: 'art-core-fill', 'data-key': 'core' })))),
       svgEl('g', { class: 'art-core' },
         svgEl('circle', { class: 'art-ring', cx: 220, cy: 194, r: 9 }),
         svgEl('circle', { class: 'art-dot', cx: 220, cy: 194, r: 3.5 })));
 
-    const badge = (key, cls) => el('span', { class: 'art-badge ' + cls },
-      el('span', { class: 'art-badge-icon' }, artIcon(key)),
+    const badge = (key, cls) => el('button', {
+      type: 'button', class: 'art-badge ' + cls, 'data-key': key,
+      'aria-expanded': 'false', 'aria-controls': 'art-pop'
+    },
+      el('span', { class: 'art-badge-icon', 'aria-hidden': 'true' }, artIcon(key)),
       el('span', null, L[key] || ''));
 
-    return el('div', { class: 'hero-art', 'aria-hidden': 'true' },
+    return el('div', { class: 'hero-art' },
       svg,
       badge('people', 'b-people'),
       badge('business', 'b-business'),
       badge('tech', 'b-tech'),
-      hasText(L.core) ? el('span', { class: 'art-core-label' }, L.core) : null);
+      hasText(L.core)
+        ? el('button', { type: 'button', class: 'art-core-label', 'data-key': 'core', 'aria-expanded': 'false', 'aria-controls': 'art-pop' }, L.core)
+        : null,
+      el('div', { class: 'art-pop', id: 'art-pop', role: 'region', 'aria-live': 'polite', hidden: true },
+        el('p', { class: 'art-pop-title' }),
+        el('ul', { class: 'art-pop-list' }),
+        el('a', { class: 'art-pop-link', href: '#' }),
+        el('button', { type: 'button', class: 'art-pop-close', 'aria-label': L.close || 'Close' }, '×')));
+  }
+
+  // Kuvion kohdat avaavat lyhyen tiivistelmän: hiiri vie päälle, napautus/klikkaus kiinnittää.
+  function setupHeroArt() {
+    const art = document.querySelector('.hero-art');
+    if (!art) return;
+    const L = content[lang].ui.heroArt || {};
+    const data = { labels: L, details: L.details || {} };
+    const pop = art.querySelector('.art-pop');
+    const buttons = () => art.querySelectorAll('button[data-key]');
+    let current = null;
+    let pinned = false;
+    let lastButton = null;
+
+    function show(key, pin) {
+      const d = data.details && data.details[key];
+      if (!d) return;
+      current = key;
+      pinned = pin;
+      art.dataset.active = key;
+      pop.dataset.key = key;
+      pop.querySelector('.art-pop-title').textContent = data.labels[key] || '';
+      pop.querySelector('.art-pop-list').replaceChildren(...(d.points || []).map((t) => el('li', null, t)));
+      const link = pop.querySelector('.art-pop-link');
+      link.textContent = d.link + ' →';
+      link.setAttribute('href', d.href);
+      pop.hidden = false;
+      buttons().forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.key === key)));
+    }
+    function hide() {
+      current = null;
+      pinned = false;
+      delete art.dataset.active;
+      pop.hidden = true;
+      buttons().forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    }
+
+    const keyOf = (t) => { const n = t.closest('[data-key]'); return n && art.contains(n) ? n.dataset.key : null; };
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    let leaveTimer = 0;
+    art.addEventListener('pointerover', (e) => {
+      if (e.pointerType !== 'mouse' || !finePointer.matches) return;
+      clearTimeout(leaveTimer);
+      if (pinned) return;
+      const key = keyOf(e.target);
+      if (key && key !== current) show(key, false);
+    });
+    art.addEventListener('pointerout', (e) => {
+      if (e.pointerType !== 'mouse' || pinned) return;
+      if (e.relatedTarget && art.contains(e.relatedTarget) && keyOf(e.relatedTarget)) return;
+      if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.art-pop')) return;
+      clearTimeout(leaveTimer);
+      leaveTimer = setTimeout(() => { if (!pinned) hide(); }, 350);
+    });
+    art.addEventListener('click', (e) => {
+      if (e.target.closest('.art-pop-close')) { hide(); if (lastButton) lastButton.focus(); return; }
+      if (e.target.closest('.art-pop')) { if (e.target.closest('a')) hide(); return; }
+      const key = keyOf(e.target);
+      if (!key) return;
+      const btn = e.target.closest('button[data-key]');
+      if (btn) lastButton = btn;
+      if (current === key && pinned) hide();
+      else show(key, true);
+    });
+    art.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && current) { hide(); if (lastButton) lastButton.focus(); }
+    });
+    heroArtHide = () => { if (current) hide(); };
   }
 
   /* ---------- Osiot ---------- */
@@ -487,6 +567,7 @@
     }
 
     setupScrollSpy();
+    setupHeroArt();
     updateMissing(ui);
   }
 
@@ -611,6 +692,9 @@
     document.getElementById('missing-next').addEventListener('click', showNextMissing);
     setupMenu();
     setupAnalytics();
+    document.addEventListener('click', (e) => {
+      if (heroArtHide && !e.target.closest('.hero-art')) heroArtHide();
+    });
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('beforeprint', () => document.querySelectorAll('details.project-more').forEach((d) => { d.open = true; }));
     onScroll();
