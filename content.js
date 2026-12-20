@@ -57,46 +57,88 @@ window.CONTENT = {
         "close": "Sulje",
         "details": {
           "people": {
+            "title": "Hyvät ratkaisut alkavat ihmisten ymmärtämisestä.",
+            "text": "Kokemukseni myynnistä, asiakaspalvelusta ja asiakasprojekteista on opettanut minua kuuntelemaan, tunnistamaan tarpeita ja rakentamaan luottamusta.",
+            "stats": [
+              {
+                "value": "60+",
+                "label": "asiakastapausta päivässä"
+              },
+              {
+                "value": "Top 5",
+                "label": "myynnissä ja laadussa"
+              }
+            ],
+            "tags": [
+              "Asiakasymmärrys",
+              "Vuorovaikutus",
+              "Myynti"
+            ],
             "href": "#experience",
-            "link": "Katso työkokemus",
-            "points": [
-              "Usean vuoden kokemus asiakasrajapinnasta",
-              "Asiakaspalvelu ja konsultatiivinen myynti",
-              "Asiakasprojektit ja ratkaisujen esittely",
-              "Lähtökohtana käyttäjän todellinen tarve"
-            ]
+            "link": "Tutustu työkokemukseeni"
           },
           "business": {
+            "title": "Haluan ymmärtää, miten organisaatiot voivat toimia paremmin.",
+            "text": "Yhdistän kaupallisen koulutukseni käytännön kokemukseen prosessien kehittämisestä, liiketoiminnan analysoinnista ja asiakasprojektien johtamisesta.",
+            "stats": [
+              {
+                "value": "20+",
+                "label": "tunnistettua kehityskohdetta työelämässä"
+              },
+              {
+                "value": "5/5",
+                "label": "asiakasprojektin arvosana"
+              }
+            ],
+            "tags": [
+              "Liiketoiminta-analyysi",
+              "Prosessikehitys",
+              "Projektinhallinta"
+            ],
             "href": "#projects",
-            "link": "Katso projektit",
-            "points": [
-              "Kauppatieteiden ja tietojärjestelmätieteen opinnot",
-              "Kaksi konsultointiprojektia projektipäällikkönä ja konsulttina",
-              "Tavoitteellinen myynti, Fortumin Top 5 -sijoitukset"
-            ]
+            "link": "Projektini"
           },
           "tech": {
+            "title": "Teknologia on minulle väline ongelmien ratkaisemiseen.",
+            "text": "Olen osallistunut tekoälyratkaisujen kehittämiseen ja käyttöönottoon, tutkinut tekoälyn hyödyntämistä organisaatioissa sekä rakentanut omia sovelluksia.",
+            "stats": [
+              {
+                "value": "2",
+                "label": "AI-hanketta työelämässä"
+              },
+              {
+                "value": "2",
+                "label": "omaa sovellusta"
+              }
+            ],
+            "tags": [
+              "Tekoälyn käyttöönotto",
+              "Vaatimusmäärittely",
+              "Sovelluskehitys"
+            ],
             "href": "#ai",
-            "link": "Katso tekoäly",
-            "points": [
-              "Tekoälyratkaisujen testaus ja vaatimusmäärittely työelämässä",
-              "Kandidaatintutkielma tekoälyn käyttöönotosta",
-              "Omat tekoälyavusteisesti rakennetut sovellukset"
-            ]
+            "link": "Tutustu tekoälyosaamiseeni"
           },
           "core": {
+            "title": "Yhdistän käyttäjien tarpeet, liiketoiminnan tavoitteet ja teknologian mahdollisuudet.",
+            "text": "Vahvuuteni on jäsentää monimutkaisia ongelmia, tunnistaa niiden taustalla olevia syitä ja muuttaa havainnot perustelluiksi ratkaisuehdotuksiksi.",
+            "steps": [
+              "Ymmärrä ongelma",
+              "Tunnista tarpeet",
+              "Suunnittele ratkaisu",
+              "Testaa ja kehitä"
+            ],
             "href": "#projects",
-            "link": "Katso projektit",
-            "points": [
-              "Ihmisten tarpeet",
-              "Liiketoiminnan tavoitteet",
-              "Teknologian mahdollisuudet",
-              "Yhdessä ymmärrettyinä: ratkaisuja, jotka toimivat käytännössä"
-            ]
+            "link": "Miten olen soveltanut tätä käytännössä"
           }
         },
         "hint": "Napauta aluetta nähdäksesi tiivistelmän"
-      }
+      },
+      "previewOpen": "Avaa kuva isompana",
+      "expandAll": "Avaa kaikki",
+      "collapseAll": "Sulje kaikki",
+      "showDetails": "Näytä lisätiedot",
+      "hideDetails": "Piilota lisätiedot"
     },
     "hero": {
       "name": "Onni Laurikainen",
@@ -171,7 +213,22 @@ window.CONTENT = {
           "solution": "Suunnittelimme Lean-ajatteluun perustuvan toimintamallin, jossa määriteltiin sisältöjen omistajuus, ylläpitovastuut ja jatkuvan kehittämisen käytännöt. Täydensimme ratkaisua Microsoft Copilotin hyödyntämisellä tiedonhaussa ja sisällön laadunvalvonnassa sekä SharePointin kohderyhmätoiminnolla (target audience), jolla sisällöt kohdennetaan oikeille käyttäjäryhmille.",
           "result": "Asiakas sai konkreettisen ratkaisuehdotuksen sekä mittariston tiedon löydettävyyden, ajantasaisuuden ja käyttäjätyytyväisyyden arviointiin. Loppuesitys sai asiakkaalta positiivista palautetta, ja projekti arvioitiin korkeimmalla mahdollisella arvosanalla. Tekninen käyttöönotto rajattiin toimeksiannon ulkopuolelle.",
           "learned": "Opin johtamaan asiakasprojektia kokonaisuutena ja tunnistamaan teknisten ongelmien taustalla olevia organisatorisia tekijöitä. Projekti vahvisti ymmärrystäni siitä, miten prosessit, vastuut ja teknologia yhdessä vaikuttavat ratkaisun onnistumiseen.",
-          "links": []
+          "links": [],
+          "preview": {
+            "type": "layers",
+            "topLabel": "Mittaristo",
+            "top": [
+              "Löydettävyys",
+              "Ajantasaisuus",
+              "Käyttäjätyytyväisyys"
+            ],
+            "pillars": [
+              "Lean-toimintamalli",
+              "Copilot-tiedonhaku",
+              "Kohderyhmät"
+            ],
+            "base": "SharePoint-intranet"
+          }
         },
         {
           "title": "Projektipöytä",
@@ -203,7 +260,10 @@ window.CONTENT = {
           ],
           "result": "Toimiva työpöytäsovellus, joka yhdistää projektinhallinnan, dokumenttien käsittelyn ja tekoälyavusteisen opiskelun samaan käyttöliittymään.",
           "learned": "Opin suunnittelemaan tekoälyä hyödyntäviä toiminnallisuuksia siten, että käyttäjä säilyttää päätösvallan. Esimerkiksi tekoälyn tunnistamat määräajat tarkistetaan ja hyväksytään ennen niiden tallentamista, mikä vähentää virheellisten tulkintojen riskiä.",
-          "links": []
+          "links": [],
+          "preview": {
+            "type": "laptop"
+          }
         },
         {
           "title": "Liiketoimintastrategia ja kansainvälistyminen",
@@ -226,7 +286,22 @@ window.CONTENT = {
           "solution": "Analysoimme organisaation toimintamallia ja kansainvälistymiseen liittyviä haasteita. Laadimme kehitysehdotuksia virtuaalitiimien johtamiseen, sisäiseen viestintään ja liiketoimintaprosessien kehittämiseen.",
           "result": "Esitimme analyysimme ja perustellut toimenpidesuosituksemme englanniksi. Projekti arvioitiin korkeimmalla mahdollisella arvosanalla.",
           "learned": "Opin tarkastelemaan liiketoimintaa strategisesta näkökulmasta, jäsentämään laajoja ongelmakokonaisuuksia ja perustelemaan suosituksia vakuuttavasti englanniksi.",
-          "links": []
+          "links": [],
+          "preview": {
+            "type": "tree",
+            "root": "Kansainvälistyminen",
+            "children": [
+              "Organisaatiorakenne",
+              "Johtamiskäytännöt",
+              "Hajautetut tiimit"
+            ],
+            "outLabel": "Suositukset",
+            "out": [
+              "Virtuaalitiimien johtaminen",
+              "Sisäinen viestintä",
+              "Liiketoimintaprosessit"
+            ]
+          }
         },
         {
           "title": "Työhakemusten hallinta",
@@ -263,7 +338,10 @@ window.CONTENT = {
           "solution": "Kehitin ensin natiivin iOS-sovelluksen, joka mahdollistaa työhakemusten keskitetyn hallinnan, hakuprosessien vaiheiden seurannan, priorisoinnin ja liitteiden tallentamisen. Käyttöliittymä toteutettiin SwiftUI:lla ja tietojen pysyvä tallennus SwiftDatalla. Sen jälkeen tein tietokoneversion, jonka etusivu kokoaa hakemusten tilanteen, seuraavat tehtävät ja lähestyvät hakuajat yhteen näkymään.",
           "result": "Toimivat ja henkilökohtaisessa käytössä olevat sovellukset, joiden avulla olen seurannut noin 20 työhakemuksen etenemistä.",
           "learned": "Käytännön testaaminen osoitti, kuinka tärkeää on ymmärtää käyttäjän todellinen työskentelytapa jo ennen teknologiavalintoja. Koska suurin osa työnhausta tapahtuu tietokoneella, kehitin sovelluksesta tietokoneversion.",
-          "links": []
+          "links": [],
+          "preview": {
+            "type": "laptop"
+          }
         }
       ]
     },
@@ -460,7 +538,8 @@ window.CONTENT = {
               "name": "Esiintyminen ja viestintä",
               "proof": "Ratkaisuehdotusten ja liiketoimintasuositusten esittäminen suomeksi ja englanniksi"
             }
-          ]
+          ],
+          "icon": "business"
         },
         {
           "title": "Tekoäly ja teknologia",
@@ -497,7 +576,8 @@ window.CONTENT = {
               "name": "Python, C# ja R",
               "proof": "Ohjelmoinnin ja data-analyysin perusteet opinnoissa"
             }
-          ]
+          ],
+          "icon": "ai"
         },
         {
           "title": "Järjestelmät ja työkalut",
@@ -538,7 +618,8 @@ window.CONTENT = {
               "name": "ChatGPT, Claude, Gemini ja Codex",
               "proof": "Päivittäinen tiedonhaku, analysointi, ideointi ja sovelluskehitys"
             }
-          ]
+          ],
+          "icon": "tools"
         },
         {
           "title": "Asiakastyö ja vuorovaikutus",
@@ -567,7 +648,8 @@ window.CONTENT = {
               "name": "Johtaminen ja ohjaaminen",
               "proof": "Projektipäällikön tehtävät, toiminta jääkiekkojoukkueen johtoryhmässä ja ryhmänjohtajakokemus varusmiespalveluksessa"
             }
-          ]
+          ],
+          "icon": "people"
         }
       ],
       "languagesTitle": "Kielitaito",
@@ -755,46 +837,88 @@ window.CONTENT = {
         "close": "Close",
         "details": {
           "people": {
+            "title": "Good solutions start with understanding people.",
+            "text": "Sales, customer service and client projects have taught me to listen, identify needs and build trust.",
+            "stats": [
+              {
+                "value": "60+",
+                "label": "customer cases a day"
+              },
+              {
+                "value": "Top 5",
+                "label": "in sales and quality"
+              }
+            ],
+            "tags": [
+              "Customer insight",
+              "Communication",
+              "Sales"
+            ],
             "href": "#experience",
-            "link": "See experience",
-            "points": [
-              "Several years of customer-facing work",
-              "Customer service and consultative sales",
-              "Client projects and presenting solutions",
-              "Starting from what users actually need"
-            ]
+            "link": "See my experience"
           },
           "business": {
+            "title": "I want to understand how organisations can work better.",
+            "text": "I combine my business studies with hands-on experience in improving processes, analysing business and leading client projects.",
+            "stats": [
+              {
+                "value": "20+",
+                "label": "improvement areas identified at work"
+              },
+              {
+                "value": "5/5",
+                "label": "client project grade"
+              }
+            ],
+            "tags": [
+              "Business analysis",
+              "Process improvement",
+              "Project management"
+            ],
             "href": "#projects",
-            "link": "See projects",
-            "points": [
-              "Studies in business and information systems",
-              "Two consulting projects as project manager and consultant",
-              "Target-driven sales, top 5 at Fortum"
-            ]
+            "link": "See my projects"
           },
           "tech": {
+            "title": "For me, technology is a tool for solving problems.",
+            "text": "I've helped develop and roll out AI solutions, researched how organisations put AI to use and built my own apps.",
+            "stats": [
+              {
+                "value": "2",
+                "label": "AI projects at work"
+              },
+              {
+                "value": "2",
+                "label": "apps of my own"
+              }
+            ],
+            "tags": [
+              "AI adoption",
+              "Requirements",
+              "App development"
+            ],
             "href": "#ai",
-            "link": "See AI",
-            "points": [
-              "Hands-on AI testing and requirements work",
-              "Bachelor's thesis on AI adoption",
-              "My own apps built with AI assistance"
-            ]
+            "link": "See my AI work"
           },
           "core": {
+            "title": "I bring together user needs, business goals and what technology makes possible.",
+            "text": "My strength is structuring complex problems, finding the causes behind them and turning findings into well-reasoned proposals.",
+            "steps": [
+              "Understand the problem",
+              "Identify needs",
+              "Design the solution",
+              "Test and improve"
+            ],
             "href": "#projects",
-            "link": "See projects",
-            "points": [
-              "People's needs",
-              "Business goals",
-              "What technology makes possible",
-              "Understood together: solutions that work in practice"
-            ]
+            "link": "See how I've applied this"
           }
         },
         "hint": "Tap an area to see a summary"
-      }
+      },
+      "previewOpen": "Open larger image",
+      "expandAll": "Open all",
+      "collapseAll": "Close all",
+      "showDetails": "Show details",
+      "hideDetails": "Hide details"
     },
     "hero": {
       "name": "Onni Laurikainen",
@@ -869,7 +993,22 @@ window.CONTENT = {
           "solution": "We designed an operating model based on Lean thinking that defined content ownership, maintenance responsibilities and continuous improvement practices. We complemented it with Microsoft Copilot for search and content quality control, and with SharePoint audience targeting (target audiences) to show content to the right user groups.",
           "result": "The client received a concrete solution proposal and a set of metrics for assessing findability, up-to-dateness and user satisfaction. The final presentation got positive feedback from the client, and the project received the highest possible grade. Technical implementation was out of scope.",
           "learned": "Leading a client project end to end and recognising the organisational factors behind technical problems. The project deepened my understanding of how processes, responsibilities and technology together determine whether a solution succeeds.",
-          "links": []
+          "links": [],
+          "preview": {
+            "type": "layers",
+            "topLabel": "Metrics",
+            "top": [
+              "Findability",
+              "Up-to-dateness",
+              "User satisfaction"
+            ],
+            "pillars": [
+              "Lean operating model",
+              "Copilot search",
+              "Audience targeting"
+            ],
+            "base": "SharePoint intranet"
+          }
         },
         {
           "title": "Project dashboard",
@@ -901,7 +1040,10 @@ window.CONTENT = {
           ],
           "result": "A working desktop app that combines project management, document handling and AI-assisted studying in one interface.",
           "learned": "Designing AI features so that the user stays in control. For example, deadlines detected by AI are reviewed and approved before they're saved, which reduces the risk of misinterpretation.",
-          "links": []
+          "links": [],
+          "preview": {
+            "type": "laptop"
+          }
         },
         {
           "title": "Business strategy and internationalisation",
@@ -924,7 +1066,22 @@ window.CONTENT = {
           "solution": "We analysed the organisation's operating model and its internationalisation challenges, and drew up proposals for leading virtual teams, internal communication and business process development.",
           "result": "We presented our analysis and recommendations in English. The project received the highest possible grade.",
           "learned": "Looking at a business from a strategic perspective, structuring large problem areas and making a convincing case for recommendations in English.",
-          "links": []
+          "links": [],
+          "preview": {
+            "type": "tree",
+            "root": "Internationalisation",
+            "children": [
+              "Organisational structure",
+              "Management practices",
+              "Dispersed teams"
+            ],
+            "outLabel": "Recommendations",
+            "out": [
+              "Leading virtual teams",
+              "Internal communication",
+              "Business processes"
+            ]
+          }
         },
         {
           "title": "Job application tracker",
@@ -961,7 +1118,10 @@ window.CONTENT = {
           "solution": "I first developed a native iOS app for managing job applications in one place, tracking the stages of each process, prioritising and storing attachments. The interface is built with SwiftUI and data is persisted with SwiftData. I then built a desktop version whose home screen brings application status, next steps and upcoming deadlines into one view.",
           "result": "Working apps in personal use, which I've used to track the progress of about 20 job applications.",
           "learned": "Testing it in practice showed how important it is to understand how the user actually works before choosing the technology. Since most job hunting happens on a computer, I built a desktop version of the app.",
-          "links": []
+          "links": [],
+          "preview": {
+            "type": "laptop"
+          }
         }
       ]
     },
@@ -1158,7 +1318,8 @@ window.CONTENT = {
               "name": "Presenting and communication",
               "proof": "Presenting solution proposals and business recommendations in Finnish and English"
             }
-          ]
+          ],
+          "icon": "business"
         },
         {
           "title": "AI and technology",
@@ -1195,7 +1356,8 @@ window.CONTENT = {
               "name": "Python, C# and R",
               "proof": "Fundamentals of programming and data analysis in my studies"
             }
-          ]
+          ],
+          "icon": "ai"
         },
         {
           "title": "Systems and tools",
@@ -1236,7 +1398,8 @@ window.CONTENT = {
               "name": "ChatGPT, Claude, Gemini and Codex",
               "proof": "Daily research, analysis, ideation and app development"
             }
-          ]
+          ],
+          "icon": "tools"
         },
         {
           "title": "Customer work and collaboration",
@@ -1265,7 +1428,8 @@ window.CONTENT = {
               "name": "Leadership and guidance",
               "proof": "Project manager roles, ice hockey team leadership group and team leader in military service"
             }
-          ]
+          ],
+          "icon": "people"
         }
       ],
       "languagesTitle": "Languages",

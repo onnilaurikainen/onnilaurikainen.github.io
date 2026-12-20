@@ -156,7 +156,16 @@
   const ART_ICONS = {
     people: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19a5.5 5.5 0 0 1 11 0M16 11a2.5 2.5 0 1 0 0-5M17 14.2a4.6 4.6 0 0 1 3.5 4.8',
     business: 'M4 19h16M6.5 16v-4M11 16V8.5M15.5 16v-6M4.5 10.5 9.5 6l4 3 6-5M16 4h3.5v3.5',
-    tech: 'M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13'
+    tech: 'M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13',
+    core: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 11.2v1.6'
+  };
+
+  // Osaamiskategorioiden viivaikonit
+  const SKILL_ICONS = {
+    business: 'M4 19h16M6.5 16v-4M11 16V8.5M15.5 16v-6M4.5 10.5 9.5 6l4 3 6-5M16 4h3.5v3.5',
+    ai: 'M11 3.5l1.7 4.3 4.3 1.7-4.3 1.7L11 15.5l-1.7-4.3L5 9.5l4.3-1.7zM17.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z',
+    tools: 'M3.5 5h17v11h-17zM8.5 20h7M12 16v4M7 9.5h4M7 12.5h7',
+    people: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19a5.5 5.5 0 0 1 11 0M16 11a2.5 2.5 0 1 0 0-5M17 14.2a4.6 4.6 0 0 1 3.5 4.8'
   };
 
   function artIcon(key) {
@@ -215,10 +224,9 @@
         : null,
       hasText(L.hint) ? el('p', { class: 'art-hint' }, L.hint) : null,
       el('div', { class: 'art-pop', id: 'art-pop', role: 'region', 'aria-live': 'polite', hidden: true },
-        el('p', { class: 'art-pop-title' }),
-        el('ul', { class: 'art-pop-list' }),
-        el('a', { class: 'art-pop-link', href: '#' }),
-        el('button', { type: 'button', class: 'art-pop-close', 'aria-label': L.close || 'Close' }, '×')));
+        el('button', { type: 'button', class: 'art-pop-close', 'aria-label': L.close || 'Close' },
+          svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }, svgEl('path', { d: 'M7 7l10 10M17 7 7 17' }))),
+        el('div', { class: 'art-pop-inner' })));
   }
 
   // Kuvion kohdat avaavat lyhyen tiivistelmän: hiiri vie päälle, napautus/klikkaus kiinnittää.
@@ -228,6 +236,8 @@
     const L = content[lang].ui.heroArt || {};
     const data = { labels: L, details: L.details || {} };
     const pop = art.querySelector('.art-pop');
+    const inner = pop.querySelector('.art-pop-inner');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const buttons = () => art.querySelectorAll('button[data-key]');
     let current = null;
     let pinned = false;
@@ -240,13 +250,60 @@
       pinned = pin;
       art.dataset.active = key;
       pop.dataset.key = key;
-      pop.querySelector('.art-pop-title').textContent = data.labels[key] || '';
-      pop.querySelector('.art-pop-list').replaceChildren(...(d.points || []).map((t) => el('li', null, t)));
-      const link = pop.querySelector('.art-pop-link');
-      link.textContent = d.link + ' →';
-      link.setAttribute('href', d.href);
+      const wasOpen = !pop.hidden;
+      const prevKey = pop.dataset.key;
+      const h0 = wasOpen ? pop.offsetHeight : 0;
+      pop.dataset.key = key;
+      inner.replaceChildren(...cardContent(key, d).filter(Boolean));
       pop.hidden = false;
       buttons().forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.key === key)));
+
+      if (reduceMotion.matches || typeof pop.animate !== 'function') return;
+      if (wasOpen && prevKey !== key) {
+        // Kategoriaa vaihdettaessa korkeus liukuu ja sisältö häivytetään sisään
+        const h1 = pop.offsetHeight;
+        pop.style.overflow = 'hidden';
+        pop.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' })
+          .finished.then(() => { pop.style.overflow = ''; }, () => { pop.style.overflow = ''; });
+        inner.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+      }
+    }
+
+    function cardContent(key, d) {
+      const stats = Array.isArray(d.stats) && d.stats.length
+        ? el('div', { class: 'art-pop-stats' }, d.stats.map((st) => el('div', { class: 'art-pop-stat' },
+            el('span', { class: 'art-pop-value' }, st.value),
+            el('span', { class: 'art-pop-label' }, st.label))))
+        : null;
+      const steps = Array.isArray(d.steps) && d.steps.length
+        ? el('ol', { class: 'art-pop-steps' }, d.steps.map((t, i) => el('li', null,
+            el('span', { class: 'art-pop-step-no', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')),
+            el('span', null, t))))
+        : null;
+      const tags = Array.isArray(d.tags) && d.tags.length
+        ? el('ul', { class: 'art-pop-tags' }, d.tags.map((t) => el('li', null, t)))
+        : null;
+      return [
+        el('p', { class: 'art-pop-cat' }, el('span', { class: 'art-pop-icon', 'aria-hidden': 'true' }, artIcon(key)), data.labels[key] || ''),
+        el('p', { class: 'art-pop-title' }, d.title),
+        el('p', { class: 'art-pop-text' }, d.text),
+        stats,
+        steps,
+        tags,
+        el('a', { class: 'art-pop-link', href: d.href }, el('span', null, d.link), el('span', { class: 'art-pop-arrow', 'aria-hidden': 'true' }, '→'))
+      ];
+    }
+
+    // Klikattu kortti vieritetään näkyviin, jos se jää näytön alareunan alle
+    function revealCard() {
+      requestAnimationFrame(() => {
+        const r = pop.getBoundingClientRect();
+        const overflow = r.bottom - window.innerHeight + 16;
+        if (overflow <= 0) return;
+        const topRoom = r.top - 72;
+        const by = Math.min(overflow, Math.max(0, topRoom));
+        if (by > 0) window.scrollBy({ top: by, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      });
     }
     function hide() {
       current = null;
@@ -282,12 +339,130 @@
       const btn = e.target.closest('button[data-key]');
       if (btn) lastButton = btn;
       if (current === key && pinned) hide();
-      else show(key, true);
+      else { show(key, true); revealCard(); }
     });
     art.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && current) { hide(); if (lastButton) lastButton.focus(); }
     });
     heroArtHide = () => { if (current) hide(); };
+  }
+
+  /* ---------- Mikroanimaatiot ---------- */
+
+  const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canAnimate = () => !reduceMotionQuery.matches && 'IntersectionObserver' in window;
+  let motionObservers = [];
+  let firstMotion = true;
+
+  // Luku lasketaan nollasta lopulliseen arvoon (esim. "60+", "~75 %"); muut arvot jätetään ennalleen.
+  function countUp(node) {
+    const final = node.textContent;
+    const m = final.match(/^(~?)(\d+)(.*)$/);
+    if (!m || Number(m[2]) < 2 || m[3].includes('/')) return; // arvosanaa 5/5 ei lasketa
+    const target = Number(m[2]);
+    const t0 = performance.now();
+    const dur = 900;
+    node.setAttribute('aria-label', final);
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      const eased = 1 - Math.pow(1 - k, 3);
+      node.textContent = m[1] + Math.round(target * eased) + m[3];
+      if (k < 1) requestAnimationFrame(step);
+      else { node.textContent = final; node.removeAttribute('aria-label'); }
+    };
+    requestAnimationFrame(step);
+  }
+
+  function setupMotion() {
+    motionObservers.forEach((o) => o.disconnect());
+    motionObservers = [];
+    if (!canAnimate()) { document.documentElement.classList.remove('anim'); return; }
+    document.documentElement.classList.add('anim');
+
+    const heads = document.querySelectorAll('.block-head');
+    const nums = document.querySelectorAll('.tl-stats strong');
+    if (!firstMotion) {
+      // Kielenvaihdossa ei toisteta sisääntuloja
+      heads.forEach((h) => h.classList.add('is-in'));
+    } else {
+      const headObs = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); headObs.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -10% 0px' });
+      heads.forEach((h) => headObs.observe(h));
+      motionObservers.push(headObs);
+
+      const numObs = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting && e.target.offsetParent !== null) { countUp(e.target); numObs.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -12% 0px' });
+      nums.forEach((n) => numObs.observe(n));
+      motionObservers.push(numObs);
+    }
+
+    // Aikajanan kohta, joka on näytön keskellä, korostuu
+    const tlObs = new IntersectionObserver((entries) => entries.forEach((e) => {
+      e.target.classList.toggle('is-active', e.isIntersecting);
+    }), { rootMargin: '-42% 0px -50% 0px' });
+    document.querySelectorAll('.tl-item').forEach((t) => tlObs.observe(t));
+    motionObservers.push(tlObs);
+    firstMotion = false;
+  }
+
+  // Avattavat osiot (osaaminen, projektit) avautuvat ja sulkeutuvat pehmeästi
+  function setupSmoothDetails() {
+    document.addEventListener('click', (e) => {
+      const sum = e.target.closest('details.skill-fold > summary, details.project-more > summary');
+      if (!sum) return;
+      const det = sum.parentElement;
+      const card = det.closest('.project');
+      if (reduceMotionQuery.matches || typeof det.animate !== 'function') {
+        if (card) requestAnimationFrame(() => card.classList.toggle('is-open', det.open));
+        return;
+      }
+      e.preventDefault();
+      if (det._anim) det._anim.cancel();
+      const from = det.offsetHeight;
+      const opening = !det.open;
+      let to;
+      if (opening) {
+        if (card) card.classList.add('is-open');
+        det.open = true;
+        to = det.offsetHeight;
+      } else {
+        det.open = false;
+        if (card) card.classList.remove('is-open');
+        to = det.offsetHeight;
+        det.open = true;
+        if (card) card.classList.add('is-open');
+      }
+      det.style.overflow = 'hidden';
+      const anim = det.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: opening ? 340 : 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      det._anim = anim;
+      const done = () => {
+        det.style.overflow = '';
+        det._anim = null;
+        if (!opening) { det.open = false; if (card) card.classList.remove('is-open'); }
+      };
+      anim.onfinish = done;
+      anim.oncancel = () => { det.style.overflow = ''; };
+    });
+  }
+
+  // Ohut viiva yläpalkin alareunassa kertoo, kuinka pitkälle sivua on luettu
+  function setupProgress() {
+    const bar = el('div', { class: 'progress', 'aria-hidden': 'true' }, el('span'));
+    document.getElementById('topbar').append(bar);
+    const fill = bar.firstChild;
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const k = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      fill.style.transform = 'scaleX(' + k.toFixed(4) + ')';
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
   }
 
   /* ---------- Osiot ---------- */
@@ -336,41 +511,69 @@
       )));
   }
 
+  // Projektin visuaalinen esikatselu: kuvakaappaus laitekehyksessä tai tyylitelty kaavio
+  function projectPreview(p, ui) {
+    const pv = p.preview || {};
+    if (pv.type === 'laptop' && p.image && hasText(p.image.src)) {
+      return el('div', { class: 'project-preview is-device' },
+        el('a', { class: 'device-laptop', href: p.image.src, target: '_blank', rel: 'noopener', 'aria-label': ui.previewOpen + ': ' + p.title },
+          el('span', { class: 'laptop-screen' },
+            el('img', { src: p.image.src, alt: p.image.alt || '', width: p.image.width || null, height: p.image.height || null, loading: 'lazy', decoding: 'async' })),
+          el('span', { class: 'laptop-base', 'aria-hidden': 'true' })));
+    }
+    if (pv.type === 'layers') {
+      return el('div', { class: 'project-preview is-diagram', 'aria-hidden': 'true' },
+        el('div', { class: 'dg-layers' },
+          el('div', { class: 'dg-top' },
+            el('span', { class: 'dg-label' }, pv.topLabel),
+            el('span', { class: 'dg-chips' }, (pv.top || []).map((t) => el('span', { class: 'dg-chip' }, t)))),
+          el('div', { class: 'dg-pillars' }, (pv.pillars || []).map((t, i) => el('span', { class: 'dg-pillar', style: '--i:' + i }, t))),
+          el('div', { class: 'dg-base' }, pv.base)));
+    }
+    if (pv.type === 'tree') {
+      return el('div', { class: 'project-preview is-diagram', 'aria-hidden': 'true' },
+        el('div', { class: 'dg-tree' },
+          el('span', { class: 'dg-root' }, pv.root),
+          el('div', { class: 'dg-branches' }, (pv.children || []).map((t, i) => el('span', { class: 'dg-node', style: '--i:' + i }, t))),
+          el('div', { class: 'dg-out' },
+            el('span', { class: 'dg-label' }, pv.outLabel),
+            el('span', { class: 'dg-chips' }, (pv.out || []).map((t) => el('span', { class: 'dg-chip is-out' }, t))))));
+    }
+    return null;
+  }
+
   function renderProjects(data, ui) {
     const keys = ['problem', 'role', 'solution', 'features', 'result', 'learned'];
     const has = (p, k) => (Array.isArray(p[k]) ? p[k].length > 0 : hasText(p[k]));
     const value = (v) => (Array.isArray(v) ? el('ul', { class: 'tl-bullets' }, v.map((x) => el('li', null, x))) : v);
     return el('div', { class: 'projects' },
-      data.items.map((p) => el('article', { class: 'project' },
-        el('header', { class: 'project-head' },
-          el('h3', null, p.title),
-          hasText(p.meta) ? el('p', { class: 'project-meta' }, p.meta) : null,
-          stats(p.stats),
-          hasText(p.summary) ? el('p', { class: 'project-summary' }, p.summary) : null,
-          p.tags && p.tags.length ? el('ul', { class: 'tags' }, p.tags.map((t) => el('li', null, t))) : null
-        ),
-        el('div', { class: 'project-actions' },
-          p.image && hasText(p.image.src)
-            ? el('details', { class: 'project-more project-shots' },
-                el('summary', { class: 'btn btn-secondary btn-small' },
-                  el('span', { class: 'when-closed' }, ui.shotShow), el('span', { class: 'when-open' }, ui.shotHide)),
-                el('figure', { class: 'project-shot' },
-                  el('a', { href: p.image.src, target: '_blank', rel: 'noopener' },
-                    el('img', { src: p.image.src, alt: p.image.alt || '', width: p.image.width || null, height: p.image.height || null, loading: 'lazy', decoding: 'async' })),
-                  hasText(p.image.caption) ? el('figcaption', null, p.image.caption) : null))
-            : null,
-          el('details', { class: 'project-more' },
-            el('summary', { class: 'btn btn-secondary btn-small' },
-              el('span', { class: 'when-closed' }, ui.projectMore), el('span', { class: 'when-open' }, ui.projectLess)),
-            el('dl', { class: 'pfacts' },
-              keys.filter((k) => has(p, k)).map((k) => el('div', { class: Array.isArray(p[k]) ? 'wide' : null },
-                el('dt', null, ui.projectLabels[k]), el('dd', null, value(p[k])))))
-          )
-        ),
-        p.links && p.links.length
-          ? el('div', { class: 'project-links' }, p.links.map((l) => actionLink(l.href, l.label, 'btn-secondary btn-small', true)))
-          : null
-      )));
+      data.items.map((p) => {
+        const preview = projectPreview(p, ui);
+        return el('article', { class: 'project' + (preview ? ' has-preview' : '') },
+          preview,
+          el('div', { class: 'project-body' },
+            el('header', { class: 'project-head' },
+              el('h3', null, p.title),
+              hasText(p.meta) ? el('p', { class: 'project-meta' }, p.meta) : null,
+              hasText(p.summary) ? el('p', { class: 'project-summary' }, p.summary) : null,
+              p.tags && p.tags.length ? el('ul', { class: 'tags' }, p.tags.map((t) => el('li', null, t))) : null
+            ),
+            el('details', { class: 'project-more' },
+              el('summary', { class: 'btn btn-secondary btn-small' },
+                el('span', { class: 'when-closed' }, ui.projectMore), el('span', { class: 'when-open' }, ui.projectLess)),
+              el('div', { class: 'project-detail' },
+                stats(p.stats),
+                p.image && hasText(p.image.caption) ? el('p', { class: 'project-caption' }, p.image.caption) : null,
+                el('dl', { class: 'pfacts' },
+                  keys.filter((k) => has(p, k)).map((k) => el('div', { class: Array.isArray(p[k]) ? 'wide' : null },
+                    el('dt', null, ui.projectLabels[k]), el('dd', null, value(p[k])))))
+              )
+            ),
+            p.links && p.links.length
+              ? el('div', { class: 'project-links' }, p.links.map((l) => actionLink(l.href, l.label, 'btn-secondary btn-small', true)))
+              : null
+          ));
+      }));
   }
 
   function stats(list) {
@@ -379,14 +582,14 @@
       : null;
   }
 
-  function timelineItem(x, title, ui) {
-    return el('li', { class: 'tl-item' + (x.current ? ' is-current' : '') },
-      hasText(x.period) || x.current
-        ? el('p', { class: 'tl-period' }, x.period || '', x.current ? el('span', { class: 'badge' }, ui.current) : null)
-        : null,
-      el('h3', null, title),
-      hasText(x.org) ? el('p', { class: 'tl-org' }, x.org, hasText(x.place) ? el('span', { class: 'place' }, ' · ', x.place) : null) : null,
-      stats(x.stats),
+  // Aikajanan kortit: otsikko, organisaatio, ajankohta ja tunnusluvut näkyvät aina, muut tiedot avautuvat.
+  // Avoimet kortit muistetaan kielenvaihdon yli; AutoVex (työkokemuksen ensimmäinen) on auki oletuksena.
+  const foldState = { 'experience-0': true };
+
+  function timelineItem(x, title, ui, key) {
+    const open = !!foldState[key];
+    const moreId = 'tl-more-' + key;
+    const more = [
       (x.desc || []).map((d) => el('p', { class: 'tl-desc' }, d)),
       x.highlight && hasText(x.highlight.text)
         ? el('div', { class: 'tl-highlight' }, el('p', { class: 'label' }, x.highlight.label), el('p', null, x.highlight.text))
@@ -395,18 +598,105 @@
       x.bullets && x.bullets.length ? el('ul', { class: 'tl-bullets' }, x.bullets.map((b) => el('li', null, b))) : null,
       hasText(x.learned) ? el('p', { class: 'tl-learned' }, el('strong', null, ui.learned + ' '), x.learned) : null,
       x.tags && x.tags.length ? el('ul', { class: 'tags' }, x.tags.map((t) => el('li', null, t))) : null
-    );
+    ].flat(Infinity).filter(Boolean);
+    const foldable = more.length > 0;
+
+    return el('li', { class: 'tl-item' + (x.current ? ' is-current' : '') + (foldable ? ' is-fold' : '') + (foldable && open ? ' is-open' : ''), 'data-key': key },
+      el('div', { class: 'tl-card' },
+        hasText(x.period) || x.current
+          ? el('p', { class: 'tl-period' }, x.period || '', x.current ? el('span', { class: 'badge' }, ui.current) : null)
+          : null,
+        el('h3', null,
+          foldable
+            ? el('button', { type: 'button', class: 'tl-toggle', 'aria-expanded': String(open), 'aria-controls': moreId },
+                el('span', null, title),
+                el('span', { class: 'visually-hidden' }, ' – ' + (open ? ui.hideDetails : ui.showDetails)),
+                el('span', { class: 'tl-plus', 'aria-hidden': 'true' }))
+            : title),
+        hasText(x.org) ? el('p', { class: 'tl-org' }, x.org, hasText(x.place) ? el('span', { class: 'place' }, ' · ', x.place) : null) : null,
+        stats(x.stats),
+        foldable ? el('div', { class: 'tl-more', id: moreId, hidden: !open }, more) : null
+      ));
+  }
+
+  function timelineTools(ui) {
+    return el('div', { class: 'tl-tools' },
+      el('button', { type: 'button', class: 'tl-all' }, ui.expandAll));
   }
 
   function renderExperience(data, ui) {
     return [
-      el('ol', { class: 'timeline' }, data.items.map((x) => timelineItem(x, x.role, ui))),
+      timelineTools(ui),
+      el('ol', { class: 'timeline' }, data.items.map((x, i) => timelineItem(x, x.role, ui, 'experience-' + i))),
       hasText(data.note) ? el('p', { class: 'note' }, data.note) : null
     ];
   }
 
   function renderEducation(data, ui) {
-    return el('ol', { class: 'timeline' }, data.items.map((x) => timelineItem(x, x.title, ui)));
+    return [
+      timelineTools(ui),
+      el('ol', { class: 'timeline' }, data.items.map((x, i) => timelineItem(x, x.title, ui, 'education-' + i)))
+    ];
+  }
+
+  // Kortin avaaminen ja sulkeminen pehmeästi
+  function setFold(item, open, ui, animate) {
+    const more = item.querySelector('.tl-more');
+    const btn = item.querySelector('.tl-toggle');
+    if (!more || !btn || item.classList.contains('is-open') === open) return;
+    foldState[item.dataset.key] = open;
+    item.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    const sr = btn.querySelector('.visually-hidden');
+    if (sr) sr.textContent = ' – ' + (open ? ui.hideDetails : ui.showDetails);
+    if (more._anim) more._anim.cancel();
+    if (!animate || reduceMotionQuery.matches || typeof more.animate !== 'function') {
+      more.hidden = !open;
+      return;
+    }
+    more.hidden = false;
+    const h = more.scrollHeight;
+    more.style.overflow = 'hidden';
+    const frames = open
+      ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }]
+      : [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }];
+    const anim = more.animate(frames, { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    more._anim = anim;
+    anim.onfinish = () => { more.style.overflow = ''; more._anim = null; if (!open) more.hidden = true; };
+    anim.oncancel = () => { more.style.overflow = ''; };
+  }
+
+  function updateAllButtons(ui) {
+    document.querySelectorAll('.block').forEach((block) => {
+      const btn = block.querySelector('.tl-all');
+      if (!btn) return;
+      const items = block.querySelectorAll('.tl-item.is-fold');
+      const allOpen = items.length > 0 && [...items].every((i) => i.classList.contains('is-open'));
+      btn.textContent = allOpen ? ui.collapseAll : ui.expandAll;
+      btn.setAttribute('aria-pressed', String(allOpen));
+    });
+  }
+
+  function setupTimelineFolds() {
+    document.addEventListener('click', (e) => {
+      const ui = content[lang].ui;
+      const all = e.target.closest('.tl-all');
+      if (all) {
+        const items = all.closest('.block').querySelectorAll('.tl-item.is-fold');
+        const openAll = ![...items].every((i) => i.classList.contains('is-open'));
+        items.forEach((i) => setFold(i, openAll, ui, true));
+        updateAllButtons(ui);
+        return;
+      }
+      const item = e.target.closest('.tl-item.is-fold');
+      if (!item) return;
+      const onToggle = e.target.closest('.tl-toggle');
+      // Avatussa kortissa lisätietoja voi lukea ja valita; ne eivät sulje korttia
+      if (!onToggle && (e.target.closest('.tl-more') || e.target.closest('a'))) return;
+      if (!onToggle && window.getSelection && String(window.getSelection()).length > 0) return;
+      setFold(item, !item.classList.contains('is-open'), ui, true);
+      updateAllButtons(ui);
+    });
   }
 
   function renderAI(data) {
@@ -427,12 +717,20 @@
   const heads = (h) => (h && h.length ? el('li', { class: 'list-head', 'aria-hidden': 'true' }, h.map((t) => el('span', null, t))) : null);
 
   function renderSkills(data) {
-    const groups = data.groups.map((g) => el('div', { class: 'skill-group' },
-      el('h3', { class: 'sub-h' }, g.title),
+    // Kategoriat ovat avattavia, kielitaito näkyy aina
+    const groups = el('div', { class: 'skill-folds' }, data.groups.map((g) => el('details', { class: 'skill-group skill-fold' },
+      el('summary', null,
+        SKILL_ICONS[g.icon]
+          ? el('span', { class: 'skill-icon', 'aria-hidden': 'true' },
+              svgEl('svg', { viewBox: '0 0 24 24', focusable: 'false' }, svgEl('path', { d: SKILL_ICONS[g.icon] })))
+          : null,
+        el('h3', { class: 'skill-fold-title' }, g.title),
+        el('span', { class: 'skill-count' }, String(g.items.length)),
+        el('span', { class: 'skill-toggle', 'aria-hidden': 'true' })),
       el('ul', { class: 'skill-list' },
         heads(g.heads || data.heads),
         g.items.map((s) => el('li', null, el('span', { class: 'skill-name' }, s.name), el('span', { class: 'skill-proof' }, s.proof))))
-    ));
+    )));
     const langs = el('div', { class: 'skill-group' },
       el('h3', { class: 'sub-h' }, data.languagesTitle),
       el('ul', { class: 'lang-list' },
@@ -570,6 +868,8 @@
 
     setupScrollSpy();
     setupHeroArt();
+    setupMotion();
+    updateAllButtons(ui);
     updateMissing(ui);
   }
 
@@ -694,11 +994,14 @@
     document.getElementById('missing-next').addEventListener('click', showNextMissing);
     setupMenu();
     setupAnalytics();
+    setupSmoothDetails();
+    setupTimelineFolds();
+    setupProgress();
     document.addEventListener('click', (e) => {
       if (heroArtHide && !e.target.closest('.hero-art')) heroArtHide();
     });
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('beforeprint', () => document.querySelectorAll('details.project-more').forEach((d) => { d.open = true; }));
+    window.addEventListener('beforeprint', () => document.querySelectorAll('details.project-more, details.skill-fold').forEach((d) => { d.open = true; }));
     onScroll();
 
     loadContent()
