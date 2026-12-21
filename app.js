@@ -410,6 +410,25 @@
   // Avattavat osiot (osaaminen, projektit) avautuvat ja sulkeutuvat pehmeästi
   function setupSmoothDetails() {
     document.addEventListener('click', (e) => {
+      const close = e.target.closest('.project-close');
+      if (close) {
+        const card = close.closest('.project');
+        const sum = card && card.querySelector('details.project-more > summary');
+        if (!sum) return;
+        // Suljetaan heti ja palataan kortin kohdalle (suljettu kortti voi siirtyä ruudukossa ylemmäs)
+        const det = sum.parentElement;
+        if (det._anim) det._anim.cancel();
+        det.style.overflow = '';
+        det.open = false;
+        card.classList.remove('is-open');
+        const header = document.getElementById('topbar').offsetHeight;
+        const top = card.getBoundingClientRect().top;
+        if (top < header || top > window.innerHeight * 0.6) {
+          window.scrollTo({ top: window.scrollY + top - header - 16, behavior: reduceMotionQuery.matches ? 'auto' : 'smooth' });
+        }
+        sum.focus({ preventScroll: true });
+        return;
+      }
       const sum = e.target.closest('details.skill-fold > summary, details.project-more > summary');
       if (!sum) return;
       const det = sum.parentElement;
@@ -562,6 +581,11 @@
               el('summary', { class: 'btn btn-secondary btn-small' },
                 el('span', { class: 'when-closed' }, ui.projectMore), el('span', { class: 'when-open' }, ui.projectLess)),
               el('div', { class: 'project-detail' },
+                // Mukana kulkeva sulkemispainike, ettei Pienennä-painiketta tarvitse etsiä selaamalla
+                el('div', { class: 'project-sticky' },
+                  el('button', { type: 'button', class: 'project-close' },
+                    svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }, svgEl('path', { d: 'M7 7l10 10M17 7 7 17' })),
+                    el('span', null, ui.projectClose))),
                 stats(p.stats),
                 p.image && hasText(p.image.caption) ? el('p', { class: 'project-caption' }, p.image.caption) : null,
                 el('dl', { class: 'pfacts' },
@@ -614,6 +638,12 @@
                 el('span', { class: 'tl-plus', 'aria-hidden': 'true' }))
             : title),
         hasText(x.org) ? el('p', { class: 'tl-org' }, x.org, hasText(x.place) ? el('span', { class: 'place' }, ' · ', x.place) : null) : null,
+        Array.isArray(x.milestones) && x.milestones.length
+          ? el('ol', { class: 'tl-milestones' }, x.milestones.map((m) => el('li', { class: m.done ? 'is-done' : null },
+              el('span', { class: 'ms-dot', 'aria-hidden': 'true' }),
+              el('span', { class: 'ms-when' }, m.when),
+              el('span', { class: 'ms-label' }, m.label))))
+          : null,
         stats(x.stats),
         foldable ? el('div', { class: 'tl-more', id: moreId, hidden: !open }, more) : null
       ));

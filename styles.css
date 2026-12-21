@@ -956,6 +956,7 @@ button.art-core-label {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  overflow: clip; /* clip ei estä sulkemispainikkeen sticky-sijoittelua */
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 18px;
@@ -1625,4 +1626,87 @@ button.art-core-label {
   .tl-more[hidden] { display: block !important; }
   .tl-tools, .tl-plus { display: none !important; }
   .tl-item.is-fold .tl-card { padding-right: 1.25rem; background: none !important; }
+}
+
+/* Avatun projektin mukana kulkeva sulkemispainike */
+.project-sticky {
+  position: sticky;
+  top: calc(var(--header-h) + .75rem);
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  height: 0;
+}
+.project-close {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  height: 2.25rem;
+  padding: 0 .9rem 0 .7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px -10px rgb(0 0 0 / .35);
+  color: var(--text);
+  font: 600 .8125rem/1 var(--sans);
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.project-close svg { width: .85rem; height: .85rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.project-close:hover { border-color: var(--accent); background: var(--accent-soft); }
+.project-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .project-close { width: 2.5rem; height: 2.5rem; padding: 0; justify-content: center; }
+  .project-close span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .project-close svg { width: 1rem; height: 1rem; }
+}
+.project-detail > .tl-stats { padding-right: 9rem; }
+@media (max-width: 560px) { .project-detail > .tl-stats { padding-right: 3rem; } }
+@media print { .project-sticky { display: none !important; } }
+
+/* Koulutuksen välietapit: kandidaatin valmistuminen ja maisteriopintojen alku */
+.tl-milestones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .5rem;
+  margin: .85rem 0 .15rem;
+  padding: 0;
+  list-style: none;
+}
+.tl-milestones li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: .55rem;
+  align-items: center;
+  padding: .55rem .85rem .55rem .7rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
+}
+.tl-milestones li + li::before {
+  content: "";
+  position: absolute;
+  left: -.5rem;
+  top: 50%;
+  width: .5rem;
+  height: 1px;
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.ms-dot {
+  grid-row: 1 / 3;
+  width: .7rem;
+  height: .7rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+.tl-milestones li.is-done .ms-dot { background: var(--accent); }
+.ms-when { font: 600 .75rem/1.3 var(--mono); color: var(--accent); }
+.ms-label { grid-column: 2; font-size: .875rem; font-weight: 600; line-height: 1.35; color: var(--text); }
+@media (max-width: 560px) {
+  .tl-milestones { flex-direction: column; }
+  .tl-milestones li + li::before { left: 1.03rem; top: -.5rem; width: 1px; height: .5rem; }
 }

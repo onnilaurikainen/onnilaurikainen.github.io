@@ -138,7 +138,8 @@ window.CONTENT = {
       "expandAll": "Avaa kaikki",
       "collapseAll": "Sulje kaikki",
       "showDetails": "Näytä lisätiedot",
-      "hideDetails": "Piilota lisätiedot"
+      "hideDetails": "Piilota lisätiedot",
+      "projectClose": "Sulje projekti"
     },
     "hero": {
       "name": "Onni Laurikainen",
@@ -484,6 +485,17 @@ window.CONTENT = {
           },
           "descAfter": [
             "Aloitan maisteriopinnot tammikuussa 2027, puoli vuotta tavoiteaikataulua edellä."
+          ],
+          "milestones": [
+            {
+              "label": "Kandidaatin tutkinto (KTK) valmistuu",
+              "when": "12/2026",
+              "done": true
+            },
+            {
+              "label": "Maisteriopinnot (KTM) alkavat",
+              "when": "01/2027"
+            }
           ]
         },
         {
@@ -918,7 +930,8 @@ window.CONTENT = {
       "expandAll": "Open all",
       "collapseAll": "Close all",
       "showDetails": "Show details",
-      "hideDetails": "Hide details"
+      "hideDetails": "Hide details",
+      "projectClose": "Close project"
     },
     "hero": {
       "name": "Onni Laurikainen",
@@ -1264,6 +1277,17 @@ window.CONTENT = {
           },
           "descAfter": [
             "I start my master's studies in January 2027, six months ahead of the target schedule."
+          ],
+          "milestones": [
+            {
+              "label": "Bachelor's degree (BSc) completed",
+              "when": "12/2026",
+              "done": true
+            },
+            {
+              "label": "Master's studies (MSc) begin",
+              "when": "01/2027"
+            }
           ]
         },
         {
