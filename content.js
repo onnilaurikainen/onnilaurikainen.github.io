@@ -463,8 +463,8 @@ window.CONTENT = {
           "current": true,
           "stats": [
             {
-              "value": "173/180",
-              "label": "opintopistettä kandidaatin tutkinnosta"
+              "value": "173 op",
+              "label": "suoritettu yhteensä"
             },
             {
               "value": "3,67",
@@ -473,6 +473,10 @@ window.CONTENT = {
             {
               "value": "6 kk",
               "label": "tavoiteaikataulua edellä"
+            },
+            {
+              "value": "5/5",
+              "label": "kandidaatintutkielman väliarvio"
             }
           ],
           "desc": [
@@ -496,7 +500,8 @@ window.CONTENT = {
               "label": "Maisteriopinnot (KTM) alkavat",
               "when": "01/2027"
             }
-          ]
+          ],
+          "statsNote": "Kaikki kandidaatin kurssit on tehty, ja viimeiset 30 opintopistettä odottavat enää arviointia."
         },
         {
           "title": "Vaihto-opinnot: International Business & Management",
@@ -1255,8 +1260,8 @@ window.CONTENT = {
           "current": true,
           "stats": [
             {
-              "value": "173/180",
-              "label": "ECTS of the bachelor's degree"
+              "value": "173 ECTS",
+              "label": "completed in total"
             },
             {
               "value": "3.67",
@@ -1265,6 +1270,10 @@ window.CONTENT = {
             {
               "value": "6 mo",
               "label": "ahead of the target schedule"
+            },
+            {
+              "value": "5/5",
+              "label": "interim grade for the bachelor's thesis"
             }
           ],
           "desc": [
@@ -1280,7 +1289,7 @@ window.CONTENT = {
           ],
           "milestones": [
             {
-              "label": "Bachelor's degree (BSc) completed",
+              "label": "Bachelor's degree (BSc) finishes",
               "when": "12/2026",
               "done": true
             },
@@ -1288,7 +1297,8 @@ window.CONTENT = {
               "label": "Master's studies (MSc) begin",
               "when": "01/2027"
             }
-          ]
+          ],
+          "statsNote": "All bachelor's coursework is done, and the final 30 ECTS are only waiting to be graded."
         },
         {
           "title": "Exchange: International Business & Management",

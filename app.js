@@ -645,6 +645,7 @@
               el('span', { class: 'ms-label' }, m.label))))
           : null,
         stats(x.stats),
+        hasText(x.statsNote) ? el('p', { class: 'tl-stats-note' }, x.statsNote) : null,
         foldable ? el('div', { class: 'tl-more', id: moreId, hidden: !open }, more) : null
       ));
   }

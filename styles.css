@@ -1710,3 +1710,6 @@ button.art-core-label {
   .tl-milestones { flex-direction: column; }
   .tl-milestones li + li::before { left: 1.03rem; top: -.5rem; width: 1px; height: .5rem; }
 }
+
+.tl-stats-note { margin: .75rem 0 0; max-width: 62ch; color: var(--muted); font-size: .9375rem; }
+.tl-card > .tl-stats { column-gap: 1.5rem; }
