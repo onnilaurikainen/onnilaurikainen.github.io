@@ -463,11 +463,11 @@ window.CONTENT = {
           "current": true,
           "stats": [
             {
-              "value": "173 op",
+              "value": "178 op",
               "label": "suoritettu yhteensä"
             },
             {
-              "value": "3,67",
+              "value": "3,73",
               "label": "keskiarvo asteikolla 0–5"
             },
             {
@@ -501,7 +501,7 @@ window.CONTENT = {
               "when": "01/2027"
             }
           ],
-          "statsNote": "Kaikki kandidaatin kurssit on tehty, ja viimeiset 30 opintopistettä odottavat enää arviointia."
+          "statsNote": "Kaikki kandidaatin kurssit on tehty, ja viimeiset 25 opintopistettä odottavat enää arviointia."
         },
         {
           "title": "Vaihto-opinnot: International Business & Management",
@@ -1260,11 +1260,11 @@ window.CONTENT = {
           "current": true,
           "stats": [
             {
-              "value": "173 ECTS",
+              "value": "178 ECTS",
               "label": "completed in total"
             },
             {
-              "value": "3.67",
+              "value": "3.73",
               "label": "GPA on a 0–5 scale"
             },
             {
@@ -1298,7 +1298,7 @@ window.CONTENT = {
               "when": "01/2027"
             }
           ],
-          "statsNote": "All bachelor's coursework is done, and the final 30 ECTS are only waiting to be graded."
+          "statsNote": "All bachelor's coursework is done, and the final 25 ECTS are only waiting to be graded."
         },
         {
           "title": "Exchange: International Business & Management",
