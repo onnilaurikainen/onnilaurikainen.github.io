@@ -351,7 +351,7 @@ window.CONTENT = {
       "items": [
         {
           "role": "Trainee (Customer Success)",
-          "org": "Alltvex Oy (AutoVex)",
+          "org": "AutoVex",
           "place": "Helsinki",
           "period": "05/2026–10/2026",
           "stats": [
@@ -1148,7 +1148,7 @@ window.CONTENT = {
       "items": [
         {
           "role": "Trainee (Customer Success)",
-          "org": "Alltvex Oy (AutoVex)",
+          "org": "AutoVex",
           "place": "Helsinki",
           "period": "05/2026–10/2026",
           "stats": [
